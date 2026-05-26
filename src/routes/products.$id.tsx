@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useState } from "react";
-import { MessageCircle, Phone, Plus, Leaf } from "lucide-react";
+import { MessageCircle, Phone, Plus, Leaf, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { useQuoteBag } from "@/components/site/quote-bag-context";
 import { waLink } from "@/lib/site-config";
 import { toast } from "sonner";
@@ -16,6 +17,7 @@ function ProductDetail() {
   const { id } = Route.useParams();
   const [qty, setQty] = useState(1);
   const [imgIdx, setImgIdx] = useState(0);
+  const [lightbox, setLightbox] = useState(false);
   const { add } = useQuoteBag();
 
   const { data: p, isLoading } = useQuery({
@@ -35,9 +37,19 @@ function ProductDetail() {
         <Link to="/products" className="text-sm text-muted-foreground hover:text-primary">← Back to plants</Link>
         <div className="mt-6 grid gap-12 lg:grid-cols-2">
           <div>
-            <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-              {images[imgIdx] ? <img src={images[imgIdx]} alt={p.name} className="h-full w-full object-cover" /> : <div className="h-full grid place-items-center"><Leaf className="h-20 w-20 opacity-20" /></div>}
-            </div>
+            <button
+              type="button"
+              onClick={() => images.length && setLightbox(true)}
+              className="group relative block w-full aspect-square rounded-3xl overflow-hidden bg-secondary cursor-zoom-in"
+              aria-label="View full image"
+            >
+              {images[imgIdx] ? <img src={images[imgIdx]} alt={p.name} className="h-full w-full object-cover transition group-hover:scale-105" /> : <div className="h-full grid place-items-center"><Leaf className="h-20 w-20 opacity-20" /></div>}
+              {images.length > 0 && (
+                <span className="absolute bottom-4 right-4 h-10 w-10 rounded-full bg-black/60 backdrop-blur text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                  <ZoomIn className="h-5 w-5" />
+                </span>
+              )}
+            </button>
             {images.length > 1 && (
               <div className="mt-4 flex gap-3 overflow-x-auto">
                 {images.map((img, i) => (
