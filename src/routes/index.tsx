@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { ArrowRight, MessageCircle, Truck, Globe2, Leaf, Award, Users, Sprout, Phone } from "lucide-react";
 import heroImg from "@/assets/hero-nursery.jpg";
-import leavesImg from "@/assets/leaves-detail.jpg";
 import waterAppleImg from "@/assets/about-water-apple.png";
 import catIndoor from "@/assets/cat-indoor.jpg";
 import catPalms from "@/assets/cat-palms.jpg";
@@ -13,6 +13,8 @@ import catLandscape from "@/assets/cat-landscape.jpg";
 import { LeafParticles } from "@/components/site/leaf-particles";
 import { SITE, waLink } from "@/lib/site-config";
 import { supabase } from "@/integrations/supabase/client";
+import { ProductQuickView, type QuickViewProduct } from "@/components/site/product-quick-view";
+
 
 export const Route = createFileRoute("/")({
   component: HomePage,
