@@ -51,6 +51,7 @@ const TESTIMONIALS = [
 ];
 
 function HomePage() {
+  const [quickView, setQuickView] = useState<QuickViewProduct | null>(null);
   const { data: featured } = useQuery({
     queryKey: ["featured-products"],
     queryFn: async () => {
@@ -58,6 +59,7 @@ function HomePage() {
       return data ?? [];
     },
   });
+
 
   return (
     <div>
