@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, MessageCircle, Truck, Globe2, Leaf, Award, Users, Sprout, Phone } from "lucide-react";
 import heroImg from "@/assets/hero-nursery.jpg";
 import leavesImg from "@/assets/leaves-detail.jpg";
+import waterAppleImg from "@/assets/about-water-apple.png";
 import catIndoor from "@/assets/cat-indoor.jpg";
 import catPalms from "@/assets/cat-palms.jpg";
 import catFlowering from "@/assets/cat-flowering.jpg";
