@@ -102,6 +102,60 @@ function ProductDetail() {
           </div>
         </div>
       </div>
+
+      <Dialog open={lightbox} onOpenChange={setLightbox}>
+        <DialogContent className="max-w-5xl w-[95vw] p-0 bg-black/95 border-0 [&>button]:hidden">
+          <div className="relative">
+            <button onClick={() => setLightbox(false)} className="absolute top-3 right-3 z-10 h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur" aria-label="Close">
+              <X className="h-5 w-5" />
+            </button>
+            <div className="aspect-[4/3] sm:aspect-video flex items-center justify-center">
+              {images[imgIdx] && <img src={images[imgIdx]} alt={p.name} className="max-h-[80vh] max-w-full object-contain" />}
+            </div>
+            {images.length > 1 && (
+              <>
+                <button onClick={() => setImgIdx((imgIdx - 1 + images.length) % images.length)} className="absolute left-3 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur" aria-label="Previous">
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
+                <button onClick={() => setImgIdx((imgIdx + 1) % images.length)} className="absolute right-3 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur" aria-label="Next">
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+              </>
+            )}
+            <div className="bg-black/60 backdrop-blur px-6 py-5 text-white">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="text-[10px] tracking-[0.3em] uppercase opacity-70">{p.category}</div>
+                  <h2 className="text-xl sm:text-2xl font-bold mt-1">{p.name}</h2>
+                  {p.scientific_name && <p className="text-sm italic opacity-70">{p.scientific_name}</p>}
+                </div>
+                <div className="text-right text-sm opacity-90">{imgIdx + 1} / {images.length}</div>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                {[
+                  ["Height", p.height_size], ["MOQ", p.moq], ["Maintenance", p.maintenance],
+                  ["Availability", p.availability], ["Soil", p.soil_specifications], ["Pattern", p.growing_pattern],
+                  ["Variety", p.variety], ["Price", p.approx_price ? `₹${p.approx_price}` : "On request"],
+                ].filter(([, v]) => v).map(([k, v]) => (
+                  <div key={k as string} className="bg-white/5 rounded-lg p-2">
+                    <dt className="opacity-60">{k}</dt>
+                    <dd className="font-medium mt-0.5">{v as string}</dd>
+                  </div>
+                ))}
+              </dl>
+              {images.length > 1 && (
+                <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+                  {images.map((img, i) => (
+                    <button key={i} onClick={() => setImgIdx(i)} className={`h-14 w-14 rounded-lg overflow-hidden flex-shrink-0 border-2 ${i === imgIdx ? "border-white" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                      <img src={img} alt="" className="h-full w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
