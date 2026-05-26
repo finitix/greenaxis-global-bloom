@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, Phone, MapPin, Instagram } from "lucide-react";
-import logoImg from "@/assets/logo.png";
+import { Mail, Phone, MapPin, Instagram, Leaf } from "lucide-react";
 import { SITE } from "@/lib/site-config";
 
 export function SiteFooter() {
@@ -9,8 +8,8 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <div className="h-12 w-12 rounded-xl bg-white p-1.5 flex items-center justify-center">
-              <img src={logoImg} alt="GreenAxis Exports" className="h-full w-full object-contain" />
+            <div className="h-12 w-12 rounded-xl bg-gradient-primary flex items-center justify-center">
+              <Leaf className="h-6 w-6 text-primary-foreground" />
             </div>
             <div className="font-display font-bold">
               <div>GreenAxis</div>

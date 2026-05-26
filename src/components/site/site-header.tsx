@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, ShoppingBag } from "lucide-react";
-import logoImg from "@/assets/logo.png";
+import { Menu, X, ShoppingBag, Leaf } from "lucide-react";
 import { useQuoteBag } from "./quote-bag-context";
 import { cn } from "@/lib/utils";
 
@@ -38,8 +37,13 @@ export function SiteHeader() {
     )}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <img src={logoImg} alt="GreenAxis Exports" className="h-11 sm:h-12 w-auto object-contain" />
-          <span className="sr-only">GreenAxis Exports</span>
+          <div className={cn("h-10 w-10 rounded-xl flex items-center justify-center transition-colors", transparent ? "bg-white/10 backdrop-blur" : "bg-gradient-primary")}>
+            <Leaf className={cn("h-5 w-5", transparent ? "text-white" : "text-primary-foreground")} />
+          </div>
+          <div className={cn("font-display font-bold leading-tight", transparent ? "text-white" : "text-foreground")}>
+            <div className="text-base sm:text-lg">GreenAxis</div>
+            <div className="text-[9px] tracking-[0.3em] opacity-70">EXPORTS</div>
+          </div>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
