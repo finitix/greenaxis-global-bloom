@@ -95,7 +95,7 @@ function HomePage() {
       <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 grid gap-12 lg:grid-cols-2 lg:gap-20 items-center">
           <div className="relative">
-            <img src={leavesImg} alt="Green leaves" className="rounded-3xl shadow-elegant" loading="lazy" />
+            <img src={waterAppleImg} alt="Fresh water apple from Kadiyam orchards" className="rounded-3xl shadow-elegant aspect-[4/5] object-cover w-full" loading="lazy" />
             <div className="absolute -bottom-8 -right-8 hidden md:block bg-gradient-primary text-primary-foreground p-6 rounded-2xl shadow-elegant max-w-[220px]">
               <div className="text-4xl font-bold">2000+</div>
               <div className="text-xs opacity-80 mt-1">Nursery partners across Kadiyam</div>
