@@ -29,7 +29,9 @@ function ProductDetail() {
   if (!p) return <div className="pt-32 text-center">Product not found. <Link to="/products" className="text-primary">Browse all</Link></div>;
 
   const images: string[] = p.images?.length ? p.images : [];
-  const inquiry = `Hello GreenAxis, I'd like a quote for *${p.name}* (Qty: ${qty}).`;
+  const inquiry = `Hello GreenAxis Exports,\n\nI'd like the best price for:\n• Plant: ${p.name}${p.scientific_name ? ` (${p.scientific_name})` : ""}\n${p.category ? `• Category: ${p.category}\n` : ""}${p.height_size ? `• Height/Size: ${p.height_size}\n` : ""}${p.moq ? `• MOQ: ${p.moq}\n` : ""}• Quantity required: ${qty}\n\nPlease share your best quote, availability and delivery timeline. Thank you!`;
+
+
 
   return (
     <div className="pt-28 pb-24">
