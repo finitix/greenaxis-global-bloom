@@ -12,7 +12,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
+import { Chatbot } from "@/components/site/chatbot";
 import { QuoteBagProvider } from "@/components/site/quote-bag-context";
 import { QuoteBagDrawer } from "@/components/site/quote-bag-drawer";
 
@@ -104,7 +104,7 @@ function RootComponent() {
         <SiteHeader />
         <main><Outlet /></main>
         <SiteFooter />
-        <FloatingWhatsApp />
+        <Chatbot />
         <QuoteBagDrawer />
         <Toaster richColors position="top-right" />
       </QuoteBagProvider>
