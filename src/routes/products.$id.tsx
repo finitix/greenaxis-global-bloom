@@ -29,7 +29,9 @@ function ProductDetail() {
   if (!p) return <div className="pt-32 text-center">Product not found. <Link to="/products" className="text-primary">Browse all</Link></div>;
 
   const images: string[] = p.images?.length ? p.images : [];
-  const inquiry = `Hello GreenAxis, I'd like a quote for *${p.name}* (Qty: ${qty}).`;
+  const inquiry = `Hello GreenAxis Exports,\n\nI'd like the best price for:\n• Plant: ${p.name}${p.scientific_name ? ` (${p.scientific_name})` : ""}\n${p.category ? `• Category: ${p.category}\n` : ""}${p.height_size ? `• Height/Size: ${p.height_size}\n` : ""}${p.moq ? `• MOQ: ${p.moq}\n` : ""}• Quantity required: ${qty}\n\nPlease share your best quote, availability and delivery timeline. Thank you!`;
+
+
 
   return (
     <div className="pt-28 pb-24">
@@ -62,9 +64,23 @@ function ProductDetail() {
           </div>
           <div>
             <div className="text-xs tracking-[0.3em] text-primary uppercase font-semibold">{p.category}</div>
-            <h1 className="mt-3 text-4xl sm:text-5xl font-bold">{p.name}</h1>
-            {p.scientific_name && <p className="mt-2 text-lg italic text-muted-foreground">{p.scientific_name}</p>}
-            <div className="mt-6 text-3xl font-bold text-gradient-primary">{p.approx_price ? `₹${p.approx_price}` : "Price on request"}</div>
+            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold">{p.name}</h1>
+            {p.scientific_name && <p className="mt-2 text-base sm:text-lg italic text-muted-foreground">{p.scientific_name}</p>}
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div>
+                <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Starting From</div>
+                <div className="text-2xl sm:text-3xl font-bold text-gradient-primary">{p.approx_price ? `₹${p.approx_price}` : "Price on request"}</div>
+              </div>
+              <a
+                href={waLink(inquiry)}
+                target="_blank"
+                rel="noreferrer"
+                className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 h-11 text-sm font-semibold shadow-soft"
+              >
+                <MessageCircle className="h-4 w-4" /> Get Best Price
+              </a>
+            </div>
+
 
             {p.description && <p className="mt-6 text-muted-foreground leading-relaxed">{p.description}</p>}
 
