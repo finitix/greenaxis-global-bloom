@@ -8,6 +8,9 @@ import { SITE, waLink } from "@/lib/site-config";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
+import ficus1 from "@/assets/contact-ficus-1.jpg";
+import ficus2 from "@/assets/contact-ficus-2.jpg";
+import aboutKadiyam from "@/assets/about-kadiyam.jpg";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -78,10 +81,12 @@ function ContactPage() {
             </Button>
           </form>
 
-          <div className="space-y-6">
-            <div className="aspect-square sm:aspect-[4/3] rounded-3xl overflow-hidden border">
-              <iframe title="Location" src={SITE.mapEmbed} className="w-full h-full border-0" loading="lazy" />
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <img src={ficus1} alt="Ficus topiary specimen" className="rounded-2xl aspect-[3/4] object-cover shadow-soft" loading="lazy" />
+              <img src={ficus2} alt="Ficus topiary cloud-pruned" className="rounded-2xl aspect-[3/4] object-cover shadow-soft mt-8" loading="lazy" />
             </div>
+            <img src={aboutKadiyam} alt="Aerial view of Kadiyam nursery rows" className="rounded-2xl w-full aspect-[16/10] object-cover shadow-soft" loading="lazy" />
             <div className="p-6 bg-foreground text-background rounded-2xl flex items-start gap-3">
               <MapPin className="h-5 w-5 mt-0.5 text-primary-glow" />
               <div>
