@@ -3,7 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
-import { Leaf, Search, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Leaf, Search, Plus, SlidersHorizontal, X } from "lucide-react";
 import { useQuoteBag } from "@/components/site/quote-bag-context";
 import { toast } from "sonner";
 
@@ -17,6 +19,7 @@ function ProductsPage() {
   const search = Route.useSearch();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState(search.category || "all");
+  const [filterOpen, setFilterOpen] = useState(false);
   const { add } = useQuoteBag();
 
   const { data: products } = useQuery({
@@ -35,6 +38,8 @@ function ProductsPage() {
       return matchesQ && matchesC;
     });
   }, [products, q, cat]);
+
+  const activeCatName = cat === "all" ? null : cats?.find((c: any) => c.name.toLowerCase().split(" ")[0] === cat)?.name ?? cat;
 
   return (
     <div className="pt-28 pb-24">
