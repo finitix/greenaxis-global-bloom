@@ -278,6 +278,9 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <ProductQuickView product={quickView} open={!!quickView} onOpenChange={(v) => !v && setQuickView(null)} />
     </div>
   );
 }
+
