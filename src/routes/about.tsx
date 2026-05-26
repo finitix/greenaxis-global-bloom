@@ -113,23 +113,6 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* VIDEO 1 */}
-      <section className="py-12">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid lg:grid-cols-2 gap-8 items-stretch">
-            <div className="aspect-video rounded-3xl overflow-hidden shadow-elegant">
-              <video src="/videos/kadiyam-1.mp4" autoPlay muted loop playsInline className="h-full w-full object-cover" />
-            </div>
-            <div className="flex flex-col justify-center">
-              <span className="text-xs tracking-[0.3em] text-primary font-semibold uppercase">Inside Our Yards</span>
-              <h3 className="mt-3 text-3xl sm:text-4xl font-bold">Hectares of healthy, hand-tended plants.</h3>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                Our partner network gives you instant access to mature specimens that have been growing in field conditions for years — not weeks. Every plant in this footage is part of our active export-ready inventory.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* CAPABILITIES */}
       <section className="py-20 bg-surface">
