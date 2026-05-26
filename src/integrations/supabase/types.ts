@@ -14,16 +14,243 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          display_order: number | null
+          id: string
+          image_url: string | null
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          id?: string
+          image_url?: string | null
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          phone: string | null
+          status: string | null
+          subject: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          phone?: string | null
+          status?: string | null
+          subject?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          phone?: string | null
+          status?: string | null
+          subject?: string | null
+        }
+        Relationships: []
+      }
+      master_plants: {
+        Row: {
+          approx_price: string | null
+          availability: string | null
+          category: string | null
+          created_at: string
+          id: string
+          moq: string | null
+          name: string
+          scientific_name: string | null
+          serial_no: number | null
+        }
+        Insert: {
+          approx_price?: string | null
+          availability?: string | null
+          category?: string | null
+          created_at?: string
+          id?: string
+          moq?: string | null
+          name: string
+          scientific_name?: string | null
+          serial_no?: number | null
+        }
+        Update: {
+          approx_price?: string | null
+          availability?: string | null
+          category?: string | null
+          created_at?: string
+          id?: string
+          moq?: string | null
+          name?: string
+          scientific_name?: string | null
+          serial_no?: number | null
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          approx_price: number | null
+          availability: string | null
+          brand: string | null
+          category: string
+          created_at: string
+          description: string | null
+          featured: boolean | null
+          growing_pattern: string | null
+          height_size: string | null
+          id: string
+          images: string[] | null
+          maintenance: string | null
+          moq: string | null
+          name: string
+          scientific_name: string | null
+          soil_specifications: string | null
+          updated_at: string
+          variety: string | null
+        }
+        Insert: {
+          approx_price?: number | null
+          availability?: string | null
+          brand?: string | null
+          category: string
+          created_at?: string
+          description?: string | null
+          featured?: boolean | null
+          growing_pattern?: string | null
+          height_size?: string | null
+          id?: string
+          images?: string[] | null
+          maintenance?: string | null
+          moq?: string | null
+          name: string
+          scientific_name?: string | null
+          soil_specifications?: string | null
+          updated_at?: string
+          variety?: string | null
+        }
+        Update: {
+          approx_price?: number | null
+          availability?: string | null
+          brand?: string | null
+          category?: string
+          created_at?: string
+          description?: string | null
+          featured?: boolean | null
+          growing_pattern?: string | null
+          height_size?: string | null
+          id?: string
+          images?: string[] | null
+          maintenance?: string | null
+          moq?: string | null
+          name?: string
+          scientific_name?: string | null
+          soil_specifications?: string | null
+          updated_at?: string
+          variety?: string | null
+        }
+        Relationships: []
+      }
+      quote_requests: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string | null
+          id: string
+          items: Json | null
+          message: string | null
+          name: string
+          phone: string
+          source: string | null
+          status: string | null
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          items?: Json | null
+          message?: string | null
+          name: string
+          phone: string
+          source?: string | null
+          status?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          items?: Json | null
+          message?: string | null
+          name?: string
+          phone?: string
+          source?: string | null
+          status?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +377,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
