@@ -3,7 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
-import { Leaf, Search, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Leaf, Search, Plus, SlidersHorizontal, X } from "lucide-react";
 import { useQuoteBag } from "@/components/site/quote-bag-context";
 import { toast } from "sonner";
 
@@ -17,6 +19,7 @@ function ProductsPage() {
   const search = Route.useSearch();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState(search.category || "all");
+  const [filterOpen, setFilterOpen] = useState(false);
   const { add } = useQuoteBag();
 
   const { data: products } = useQuery({
@@ -36,6 +39,8 @@ function ProductsPage() {
     });
   }, [products, q, cat]);
 
+  const activeCatName = cat === "all" ? null : cats?.find((c: any) => c.name.toLowerCase().split(" ")[0] === cat)?.name ?? cat;
+
   return (
     <div className="pt-28 pb-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -45,19 +50,78 @@ function ProductsPage() {
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto">5,000+ varieties available for bulk supply & export.</p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-4 mb-8">
-          <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search plants..." value={q} onChange={(e) => setQ(e.target.value)} className="pl-11 h-12 rounded-full" />
-          </div>
-          <div className="flex gap-2 overflow-x-auto pb-1">
-            <button onClick={() => setCat("all")} className={`px-5 h-12 rounded-full text-sm font-medium whitespace-nowrap transition ${cat === "all" ? "bg-gradient-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}>All</button>
-            {cats?.map((c: any) => (
-              <button key={c.slug} onClick={() => setCat(c.name.toLowerCase().split(" ")[0])} className={`px-5 h-12 rounded-full text-sm font-medium whitespace-nowrap transition ${cat === c.name.toLowerCase().split(" ")[0] ? "bg-gradient-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}>
-                {c.name}
+        <div className="mx-auto max-w-3xl">
+          <div className="flex gap-3 items-center bg-card border border-border/60 rounded-full p-2 shadow-soft focus-within:ring-2 focus-within:ring-primary/30 transition">
+            <Search className="ml-3 h-5 w-5 text-muted-foreground flex-shrink-0" />
+            <Input
+              placeholder="Search by name, scientific name, variety..."
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              className="flex-1 border-0 bg-transparent shadow-none focus-visible:ring-0 h-11 px-0 text-base placeholder:text-muted-foreground/70"
+            />
+            {q && (
+              <button onClick={() => setQ("")} className="h-8 w-8 rounded-full hover:bg-secondary flex items-center justify-center text-muted-foreground" aria-label="Clear">
+                <X className="h-4 w-4" />
               </button>
-            ))}
+            )}
+            <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
+              <SheetTrigger asChild>
+                <Button className="rounded-full h-11 px-5 bg-gradient-primary text-primary-foreground hover:opacity-90 gap-2 relative">
+                  <SlidersHorizontal className="h-4 w-4" />
+                  <span className="hidden sm:inline">Filter</span>
+                  {cat !== "all" && <span className="h-2 w-2 rounded-full bg-white absolute top-2 right-2" />}
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-full sm:max-w-md">
+                <SheetHeader>
+                  <SheetTitle className="text-2xl font-display">Filter Plants</SheetTitle>
+                </SheetHeader>
+                <div className="mt-8">
+                  <h3 className="text-xs tracking-[0.2em] uppercase font-semibold text-muted-foreground mb-4">Select Category</h3>
+                  <div className="space-y-2">
+                    <button
+                      onClick={() => { setCat("all"); setFilterOpen(false); }}
+                      className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition flex items-center justify-between ${cat === "all" ? "bg-gradient-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}
+                    >
+                      <span>All Plants</span>
+                      {cat === "all" && <span>✓</span>}
+                    </button>
+                    {cats?.map((c: any) => {
+                      const key = c.name.toLowerCase().split(" ")[0];
+                      const active = cat === key;
+                      return (
+                        <button
+                          key={c.slug}
+                          onClick={() => { setCat(key); setFilterOpen(false); }}
+                          className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition flex items-center justify-between ${active ? "bg-gradient-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}
+                        >
+                          <span>{c.name}</span>
+                          {active && <span>✓</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {cat !== "all" && (
+                    <button onClick={() => { setCat("all"); setFilterOpen(false); }} className="mt-6 text-sm text-primary font-medium hover:underline">
+                      Clear filter
+                    </button>
+                  )}
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
+          {activeCatName && (
+            <div className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+              <span>Filtered by:</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">
+                {activeCatName}
+                <button onClick={() => setCat("all")} aria-label="Remove filter"><X className="h-3 w-3" /></button>
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-10">
         </div>
 
         {filtered.length === 0 ? (
