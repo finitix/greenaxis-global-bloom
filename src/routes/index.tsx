@@ -174,7 +174,7 @@ function HomePage() {
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((p: any) => (
-                <Link to="/products/$id" params={{ id: p.id }} key={p.id} className="group block bg-card rounded-2xl overflow-hidden border hover-lift">
+                <button type="button" key={p.id} onClick={() => setQuickView(p as QuickViewProduct)} className="group block text-left bg-card rounded-2xl overflow-hidden border hover-lift">
                   <div className="aspect-[4/3] bg-secondary overflow-hidden">
                     {p.images?.[0] ? <img src={p.images[0]} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-700" /> : <div className="h-full grid place-items-center text-muted-foreground"><Leaf className="h-12 w-12 opacity-30" /></div>}
                   </div>
@@ -182,9 +182,11 @@ function HomePage() {
                     <div className="text-xs tracking-wider text-primary uppercase">{p.category}</div>
                     <h3 className="font-semibold mt-1">{p.name}</h3>
                     {p.scientific_name && <p className="text-xs italic text-muted-foreground">{p.scientific_name}</p>}
+                    {p.approx_price && <div className="mt-3 text-sm"><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Starting From</span> <span className="font-bold">₹{p.approx_price}</span></div>}
                   </div>
-                </Link>
+                </button>
               ))}
+
             </div>
           </div>
         </section>
