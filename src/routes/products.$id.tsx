@@ -1,0 +1,95 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { MessageCircle, Phone, Plus, Leaf } from "lucide-react";
+import { useQuoteBag } from "@/components/site/quote-bag-context";
+import { waLink } from "@/lib/site-config";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/products/$id")({
+  component: ProductDetail,
+});
+
+function ProductDetail() {
+  const { id } = Route.useParams();
+  const [qty, setQty] = useState(1);
+  const [imgIdx, setImgIdx] = useState(0);
+  const { add } = useQuoteBag();
+
+  const { data: p, isLoading } = useQuery({
+    queryKey: ["product", id],
+    queryFn: async () => (await supabase.from("products").select("*").eq("id", id).maybeSingle()).data,
+  });
+
+  if (isLoading) return <div className="pt-32 text-center">Loading...</div>;
+  if (!p) return <div className="pt-32 text-center">Product not found. <Link to="/products" className="text-primary">Browse all</Link></div>;
+
+  const images: string[] = p.images?.length ? p.images : [];
+  const inquiry = `Hello GreenAxis, I'd like a quote for *${p.name}* (Qty: ${qty}).`;
+
+  return (
+    <div className="pt-28 pb-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Link to="/products" className="text-sm text-muted-foreground hover:text-primary">← Back to plants</Link>
+        <div className="mt-6 grid gap-12 lg:grid-cols-2">
+          <div>
+            <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
+              {images[imgIdx] ? <img src={images[imgIdx]} alt={p.name} className="h-full w-full object-cover" /> : <div className="h-full grid place-items-center"><Leaf className="h-20 w-20 opacity-20" /></div>}
+            </div>
+            {images.length > 1 && (
+              <div className="mt-4 flex gap-3 overflow-x-auto">
+                {images.map((img, i) => (
+                  <button key={i} onClick={() => setImgIdx(i)} className={`h-20 w-20 rounded-xl overflow-hidden flex-shrink-0 border-2 ${i === imgIdx ? "border-primary" : "border-transparent"}`}>
+                    <img src={img} alt="" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <div>
+            <div className="text-xs tracking-[0.3em] text-primary uppercase font-semibold">{p.category}</div>
+            <h1 className="mt-3 text-4xl sm:text-5xl font-bold">{p.name}</h1>
+            {p.scientific_name && <p className="mt-2 text-lg italic text-muted-foreground">{p.scientific_name}</p>}
+            <div className="mt-6 text-3xl font-bold text-gradient-primary">{p.approx_price ? `₹${p.approx_price}` : "Price on request"}</div>
+
+            {p.description && <p className="mt-6 text-muted-foreground leading-relaxed">{p.description}</p>}
+
+            <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
+              {[
+                ["Variety", p.variety],["Brand", p.brand],["Height / Size", p.height_size],
+                ["Maintenance", p.maintenance],["Growing Pattern", p.growing_pattern],
+                ["Soil", p.soil_specifications],["MOQ", p.moq],["Availability", p.availability],
+              ].filter(([,v]) => v).map(([k, v]) => (
+                <div key={k as string} className="bg-secondary rounded-lg p-3">
+                  <dt className="text-xs text-muted-foreground">{k}</dt>
+                  <dd className="font-medium mt-0.5">{v as string}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 flex items-center gap-3">
+              <div className="flex items-center border rounded-full">
+                <button onClick={() => setQty(Math.max(1, qty - 1))} className="h-11 w-11 hover:bg-secondary rounded-l-full">−</button>
+                <input type="number" value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value)))} className="w-16 text-center bg-transparent border-0 outline-0" />
+                <button onClick={() => setQty(qty + 1)} className="h-11 w-11 hover:bg-secondary rounded-r-full">+</button>
+              </div>
+              <Button onClick={() => { add({ id: p.id, name: p.name, scientific_name: p.scientific_name, category: p.category, quantity: qty } as any); toast.success("Added to quote"); }} className="flex-1 bg-gradient-primary text-primary-foreground rounded-full h-11">
+                <Plus className="h-4 w-4 mr-2" /> Add to Quote
+              </Button>
+            </div>
+            <div className="mt-3 flex gap-3">
+              <a href={waLink(inquiry)} target="_blank" rel="noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white h-11 text-sm font-semibold">
+                <MessageCircle className="h-4 w-4" /> Get Best Quote
+              </a>
+              <a href={waLink(`Please call me back regarding ${p.name}`)} target="_blank" rel="noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border h-11 text-sm font-semibold hover:bg-secondary">
+                <Phone className="h-4 w-4" /> Request Call
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
