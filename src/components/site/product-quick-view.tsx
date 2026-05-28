@@ -80,7 +80,7 @@ export function ProductQuickView({
         <DialogContent className="max-w-5xl w-[96vw] sm:w-[92vw] p-0 overflow-hidden bg-card border-0 max-h-[92vh] [&>button]:hidden">
           <div className="grid lg:grid-cols-2 max-h-[92vh] overflow-y-auto">
             {/* IMAGE */}
-            <div className="relative bg-secondary lg:sticky lg:top-0 lg:h-[92vh]">
+            <div className="relative bg-secondary lg:sticky lg:top-0 lg:h-[92vh] flex flex-col">
               <button
                 onClick={() => onOpenChange(false)}
                 className="lg:hidden absolute top-3 right-3 z-20 h-9 w-9 rounded-full bg-black/50 text-white flex items-center justify-center backdrop-blur"
@@ -88,7 +88,8 @@ export function ProductQuickView({
               >
                 <X className="h-4 w-4" />
               </button>
-              <div className="relative w-full aspect-square lg:aspect-auto lg:h-full">
+              <div className="relative w-full aspect-square lg:aspect-auto lg:flex-1 lg:min-h-0">
+
                 {images[imgIdx] ? (
                   <button
                     type="button"
@@ -122,19 +123,30 @@ export function ProductQuickView({
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/50 text-white text-xs backdrop-blur">
+                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/50 text-white text-[11px] backdrop-blur">
                       {imgIdx + 1} / {images.length}
+                    </div>
+                    {/* dot indicators */}
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+                      {images.map((_, i) => (
+                        <button
+                          key={`dot-${i}`}
+                          onClick={(e) => { e.stopPropagation(); setImgIdx(i); }}
+                          aria-label={`Go to image ${i + 1}`}
+                          className={`h-2 rounded-full transition-all ${i === imgIdx ? "w-6 bg-white" : "w-2 bg-white/60 hover:bg-white/80"}`}
+                        />
+                      ))}
                     </div>
                   </>
                 )}
               </div>
               {images.length > 1 && (
-                <div className="absolute lg:static bottom-12 left-0 right-0 px-3 lg:px-4 lg:py-3 flex gap-2 overflow-x-auto lg:bg-background/95 lg:border-t">
+                <div className="bg-background/95 border-t px-3 py-3 flex gap-2 overflow-x-auto">
                   {images.map((img, i) => (
                     <button
                       key={i}
                       onClick={() => setImgIdx(i)}
-                      className={`h-14 w-14 rounded-lg overflow-hidden flex-shrink-0 border-2 transition ${i === imgIdx ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"}`}
+                      className={`h-14 w-14 rounded-lg overflow-hidden flex-shrink-0 border-2 transition ${i === imgIdx ? "border-primary scale-105" : "border-transparent opacity-70 hover:opacity-100"}`}
                     >
                       <img src={img} alt="" className="h-full w-full object-cover" />
                     </button>
