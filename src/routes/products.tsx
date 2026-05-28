@@ -50,8 +50,16 @@ function ProductsPage() {
         <div className="text-center mb-10 sm:mb-12">
           <span className="text-xs tracking-[0.3em] text-primary font-semibold uppercase">Catalog</span>
           <h1 className="mt-3 text-3xl sm:text-5xl lg:text-6xl font-bold">Our Plants</h1>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto px-2">5,000+ varieties available for bulk supply & export.</p>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-primary" />
+            <span className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-primary font-semibold">Bulk Supply · Export Quality</span>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-primary" />
+          </div>
+          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto px-2 text-sm sm:text-base leading-relaxed">
+            A curated selection of ornamental, fruit, palm, indoor and avenue plants — nursery-grown in the lush soils of Kadiyam and shipped worldwide with care, traceability and consistency.
+          </p>
         </div>
+
 
         <div className="mx-auto max-w-3xl">
           <div className="flex gap-2 sm:gap-3 items-center bg-card border border-border/60 rounded-full p-1.5 sm:p-2 shadow-soft focus-within:ring-2 focus-within:ring-primary/30 transition">
