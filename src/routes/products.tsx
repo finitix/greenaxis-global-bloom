@@ -140,7 +140,7 @@ function ProductsPage() {
             <p>No products match your search.</p>
           </div>
         ) : (
-          <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid gap-3 sm:gap-6 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((p: any) => {
               const wa = waLink(
                 `Hello GreenAxis,\n\nI'd like the best price for ${p.name}${p.scientific_name ? ` (${p.scientific_name})` : ""}.\n${p.category ? `Category: ${p.category}\n` : ""}Please share your quote, MOQ and availability. Thank you!`,
