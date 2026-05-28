@@ -173,18 +173,19 @@ function HomePage() {
               </div>
               <Link to="/products" className="text-sm font-semibold text-primary hover:gap-3 inline-flex items-center gap-2 transition-all">View all <ArrowRight className="h-4 w-4" /></Link>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:gap-6 grid-cols-2 lg:grid-cols-3">
               {featured.map((p: any) => (
                 <button type="button" key={p.id} onClick={() => setQuickView(p as QuickViewProduct)} className="group block text-left bg-card rounded-2xl overflow-hidden border hover-lift">
                   <div className="aspect-[4/3] bg-secondary overflow-hidden">
                     {p.images?.[0] ? <img src={p.images[0]} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-700" /> : <div className="h-full grid place-items-center text-muted-foreground"><Leaf className="h-12 w-12 opacity-30" /></div>}
                   </div>
-                  <div className="p-5">
-                    <div className="text-xs tracking-wider text-primary uppercase">{p.category}</div>
-                    <h3 className="font-semibold mt-1">{p.name}</h3>
-                    {p.scientific_name && <p className="text-xs italic text-muted-foreground">{p.scientific_name}</p>}
-                    {p.approx_price && <div className="mt-3 text-sm"><span className="text-[10px] uppercase tracking-wider text-muted-foreground">Starting From</span> <span className="font-bold">₹{p.approx_price}</span></div>}
+                  <div className="p-3 sm:p-5">
+                    <div className="text-[10px] sm:text-xs tracking-wider text-primary uppercase truncate">{p.category}</div>
+                    <h3 className="font-semibold mt-1 text-sm sm:text-base line-clamp-1">{p.name}</h3>
+                    {p.scientific_name && <p className="text-[11px] sm:text-xs italic text-muted-foreground truncate">{p.scientific_name}</p>}
+                    {p.approx_price && <div className="mt-2 sm:mt-3 text-xs sm:text-sm"><span className="text-[10px] uppercase tracking-wider text-muted-foreground block sm:inline">Starting From</span> <span className="font-bold">₹{p.approx_price}</span></div>}
                   </div>
+
                 </button>
               ))}
 
