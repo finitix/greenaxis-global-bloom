@@ -57,7 +57,7 @@ function MasterListPage() {
         <div className="text-center mb-10">
           <span className="text-xs tracking-[0.3em] text-primary font-semibold uppercase">Reference</span>
           <h1 className="mt-3 text-4xl sm:text-6xl font-bold">Plant Master List</h1>
-          <p className="mt-4 text-muted-foreground">{(data ?? []).length}+ varieties available for bulk supply.</p>
+          <p className="mt-4 text-muted-foreground">A comprehensive catalog of premium varieties available for bulk supply and export.</p>
         </div>
 
         <div className="flex flex-col md:flex-row gap-3 mb-6">
