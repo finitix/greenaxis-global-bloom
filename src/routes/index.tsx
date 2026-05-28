@@ -200,15 +200,16 @@ function HomePage() {
             <span className="text-xs tracking-[0.3em] text-primary font-semibold uppercase">Categories</span>
             <h2 className="mt-3 text-3xl sm:text-5xl font-bold">Plants for every project</h2>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:gap-5 grid-cols-2 lg:grid-cols-3">
             {CATS.map((c) => (
-              <Link to="/products" search={{ category: c.slug } as any} key={c.slug} className="group relative h-72 rounded-2xl overflow-hidden">
+              <Link to="/products" search={{ category: c.slug } as any} key={c.slug} className="group relative h-48 sm:h-72 rounded-2xl overflow-hidden">
                 <img src={c.img} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-110 transition duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                  <h3 className="text-2xl font-bold">{c.name}</h3>
-                  <div className="mt-2 inline-flex items-center gap-2 text-sm opacity-80 group-hover:gap-4 transition-all">Browse <ArrowRight className="h-4 w-4" /></div>
+                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-6 text-white">
+                  <h3 className="text-lg sm:text-2xl font-bold">{c.name}</h3>
+                  <div className="mt-1 sm:mt-2 inline-flex items-center gap-2 text-xs sm:text-sm opacity-80 group-hover:gap-4 transition-all">Browse <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4" /></div>
                 </div>
+
               </Link>
             ))}
           </div>
