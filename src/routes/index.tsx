@@ -150,7 +150,7 @@ function HomePage() {
           <div className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-3">
 
             {WHY.map((w) => (
-              <div key={w.t} className="group p-8 rounded-2xl border bg-card hover-lift">
+              <div key={w.t} className="group p-4 sm:p-8 rounded-2xl border bg-card hover-lift">
                 <div className="h-12 w-12 rounded-xl bg-gradient-primary flex items-center justify-center text-primary-foreground mb-5 group-hover:scale-110 transition">
                   <w.icon className="h-6 w-6" />
                 </div>
