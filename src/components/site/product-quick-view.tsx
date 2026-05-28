@@ -129,17 +129,31 @@ export function ProductQuickView({
                 )}
               </div>
               {images.length > 1 && (
-                <div className="absolute lg:static bottom-12 left-0 right-0 px-3 lg:px-4 lg:py-3 flex gap-2 overflow-x-auto lg:bg-background/95 lg:border-t">
-                  {images.map((img, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setImgIdx(i)}
-                      className={`h-14 w-14 rounded-lg overflow-hidden flex-shrink-0 border-2 transition ${i === imgIdx ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"}`}
-                    >
-                      <img src={img} alt="" className="h-full w-full object-cover" />
-                    </button>
-                  ))}
-                </div>
+                <>
+                  {/* dot indicators */}
+                  <div className="absolute bottom-20 lg:bottom-24 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+                    {images.map((_, i) => (
+                      <button
+                        key={`dot-${i}`}
+                        onClick={() => setImgIdx(i)}
+                        aria-label={`Go to image ${i + 1}`}
+                        className={`h-2 rounded-full transition-all ${i === imgIdx ? "w-6 bg-white" : "w-2 bg-white/60 hover:bg-white/80"}`}
+                      />
+                    ))}
+                  </div>
+                  {/* thumbnail strip */}
+                  <div className="bg-background/95 border-t px-3 py-3 flex gap-2 overflow-x-auto">
+                    {images.map((img, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setImgIdx(i)}
+                        className={`h-14 w-14 rounded-lg overflow-hidden flex-shrink-0 border-2 transition ${i === imgIdx ? "border-primary scale-105" : "border-transparent opacity-70 hover:opacity-100"}`}
+                      >
+                        <img src={img} alt="" className="h-full w-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                </>
               )}
             </div>
 
