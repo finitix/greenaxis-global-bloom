@@ -80,7 +80,7 @@ export function ProductQuickView({
         <DialogContent className="max-w-5xl w-[96vw] sm:w-[92vw] p-0 overflow-hidden bg-card border-0 max-h-[92vh] [&>button]:hidden">
           <div className="grid lg:grid-cols-2 max-h-[92vh] overflow-y-auto">
             {/* IMAGE */}
-            <div className="relative bg-secondary lg:sticky lg:top-0 lg:h-[92vh]">
+            <div className="relative bg-secondary lg:sticky lg:top-0 lg:h-[92vh] flex flex-col">
               <button
                 onClick={() => onOpenChange(false)}
                 className="lg:hidden absolute top-3 right-3 z-20 h-9 w-9 rounded-full bg-black/50 text-white flex items-center justify-center backdrop-blur"
@@ -88,7 +88,8 @@ export function ProductQuickView({
               >
                 <X className="h-4 w-4" />
               </button>
-              <div className="relative w-full aspect-square lg:aspect-auto lg:h-full">
+              <div className="relative w-full aspect-square lg:aspect-auto lg:flex-1 lg:min-h-0">
+
                 {images[imgIdx] ? (
                   <button
                     type="button"
