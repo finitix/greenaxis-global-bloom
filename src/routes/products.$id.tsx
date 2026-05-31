@@ -9,8 +9,94 @@ import { useQuoteBag } from "@/components/site/quote-bag-context";
 import { waLink } from "@/lib/site-config";
 import { toast } from "sonner";
 
+import { abs, SITE_URL, SITE_NAME } from "@/lib/seo";
+
 export const Route = createFileRoute("/products/$id")({
   component: ProductDetail,
+  loader: async ({ params }) => {
+    const { data } = await supabase.from("products").select("*").eq("id", params.id).maybeSingle();
+    return { product: data };
+  },
+  head: ({ params, loaderData }) => {
+    const p: any = loaderData?.product;
+    const url = abs(`/products/${params.id}`);
+    if (!p) {
+      return {
+        meta: [{ title: "Plant not found — GreenAxis Exports" }, { name: "robots", content: "noindex" }],
+        links: [{ rel: "canonical", href: url }],
+      };
+    }
+    const title = `${p.name}${p.scientific_name ? ` (${p.scientific_name})` : ""} — Buy Wholesale | GreenAxis Exports`;
+    const desc = (p.description || `Buy ${p.name}${p.scientific_name ? ` (${p.scientific_name})` : ""} in bulk from GreenAxis Exports, Kadiyam. ${p.category ? `Category: ${p.category}. ` : ""}${p.height_size ? `Size: ${p.height_size}. ` : ""}${p.moq ? `MOQ: ${p.moq}. ` : ""}Export-quality nursery plants shipped worldwide.`).slice(0, 300);
+    const img = p.images?.[0];
+    const productSchema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: p.name,
+      alternateName: p.scientific_name || undefined,
+      description: desc,
+      image: p.images?.length ? p.images : undefined,
+      sku: p.id,
+      category: p.category,
+      brand: { "@type": "Brand", name: p.brand || SITE_NAME },
+      additionalProperty: [
+        p.height_size && { "@type": "PropertyValue", name: "Height/Size", value: p.height_size },
+        p.maintenance && { "@type": "PropertyValue", name: "Maintenance", value: p.maintenance },
+        p.growing_pattern && { "@type": "PropertyValue", name: "Growing Pattern", value: p.growing_pattern },
+        p.soil_specifications && { "@type": "PropertyValue", name: "Soil", value: p.soil_specifications },
+        p.scientific_name && { "@type": "PropertyValue", name: "Scientific Name", value: p.scientific_name },
+        p.moq && { "@type": "PropertyValue", name: "MOQ", value: p.moq },
+      ].filter(Boolean),
+      offers: {
+        "@type": "Offer",
+        url,
+        priceCurrency: "INR",
+        price: p.approx_price ?? "0",
+        availability: (p.availability ?? "").toLowerCase().includes("out")
+          ? "https://schema.org/OutOfStock"
+          : "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: SITE_NAME },
+      },
+    };
+    const breadcrumb = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Plants", item: abs("/products") },
+        ...(p.category ? [{ "@type": "ListItem", position: 3, name: p.category, item: abs(`/products?category=${encodeURIComponent(p.category.split(",")[0].trim().toLowerCase().split(" ")[0])}`) }] : []),
+        { "@type": "ListItem", position: p.category ? 4 : 3, name: p.name, item: url },
+      ],
+    };
+    const faq = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        { "@type": "Question", name: `What is the minimum order quantity (MOQ) for ${p.name}?`, acceptedAnswer: { "@type": "Answer", text: p.moq || "Contact us via WhatsApp for current MOQ — we ship in bulk to builders, landscapers and exporters." } },
+        { "@type": "Question", name: `How should I care for ${p.name}?`, acceptedAnswer: { "@type": "Answer", text: `${p.maintenance ? `Maintenance: ${p.maintenance}. ` : ""}${p.soil_specifications ? `Soil: ${p.soil_specifications}. ` : ""}${p.growing_pattern ? `Growth pattern: ${p.growing_pattern}.` : "Standard nursery care — moderate watering and well-drained soil."}` } },
+        { "@type": "Question", name: `Do you ship ${p.name} internationally?`, acceptedAnswer: { "@type": "Answer", text: "Yes — GreenAxis Exports ships nursery plants worldwide from Kadiyam, India with phytosanitary documentation." } },
+      ],
+    };
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+        ...(img ? [{ property: "og:image", content: img }, { name: "twitter:image", content: img }] : []),
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: desc },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        { type: "application/ld+json", children: JSON.stringify(productSchema) },
+        { type: "application/ld+json", children: JSON.stringify(breadcrumb) },
+        { type: "application/ld+json", children: JSON.stringify(faq) },
+      ],
+    };
+  },
 });
 
 function ProductDetail() {

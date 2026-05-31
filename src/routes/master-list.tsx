@@ -10,7 +10,16 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/master-list")({
   component: MasterListPage,
-  head: () => ({ meta: [{ title: "Plant Master List — GreenAxis Exports" }] }),
+  head: () => ({
+    meta: [
+      { title: "Plant Master List — 1000+ Varieties | GreenAxis Exports" },
+      { name: "description", content: "Complete master list of nursery plants available for bulk supply from Kadiyam — ornamental, fruit, palm, indoor, flowering and avenue varieties with scientific names." },
+      { property: "og:title", content: "Plant Master List — GreenAxis Exports" },
+      { property: "og:description", content: "Complete master list of nursery plants available for bulk supply from Kadiyam." },
+      { property: "og:url", content: "https://greenaxis-exports-forge.lovable.app/master-list" },
+    ],
+    links: [{ rel: "canonical", href: "https://greenaxis-exports-forge.lovable.app/master-list" }],
+  }),
 });
 
 function MasterListPage() {

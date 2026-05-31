@@ -9,8 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as MasterListRouteImport } from './routes/master-list'
+import { Route as ImageSitemapDotxmlRouteImport } from './routes/image-sitemap[.]xml'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
@@ -21,6 +23,11 @@ import { Route as AdminQueriesRouteImport } from './routes/admin.queries'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminMasterListRouteImport } from './routes/admin.master-list'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -29,6 +36,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const MasterListRoute = MasterListRouteImport.update({
   id: '/master-list',
   path: '/master-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageSitemapDotxmlRoute = ImageSitemapDotxmlRouteImport.update({
+  id: '/image-sitemap.xml',
+  path: '/image-sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -82,8 +94,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/image-sitemap.xml': typeof ImageSitemapDotxmlRoute
   '/master-list': typeof MasterListRoute
   '/products': typeof ProductsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/master-list': typeof AdminMasterListRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/queries': typeof AdminQueriesRoute
@@ -94,8 +108,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/image-sitemap.xml': typeof ImageSitemapDotxmlRoute
   '/master-list': typeof MasterListRoute
   '/products': typeof ProductsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/master-list': typeof AdminMasterListRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/queries': typeof AdminQueriesRoute
@@ -108,8 +124,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/image-sitemap.xml': typeof ImageSitemapDotxmlRoute
   '/master-list': typeof MasterListRoute
   '/products': typeof ProductsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/master-list': typeof AdminMasterListRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/queries': typeof AdminQueriesRoute
@@ -123,8 +141,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/image-sitemap.xml'
     | '/master-list'
     | '/products'
+    | '/sitemap.xml'
     | '/admin/master-list'
     | '/admin/products'
     | '/admin/queries'
@@ -135,8 +155,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/image-sitemap.xml'
     | '/master-list'
     | '/products'
+    | '/sitemap.xml'
     | '/admin/master-list'
     | '/admin/products'
     | '/admin/queries'
@@ -148,8 +170,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/image-sitemap.xml'
     | '/master-list'
     | '/products'
+    | '/sitemap.xml'
     | '/admin/master-list'
     | '/admin/products'
     | '/admin/queries'
@@ -162,12 +186,21 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
+  ImageSitemapDotxmlRoute: typeof ImageSitemapDotxmlRoute
   MasterListRoute: typeof MasterListRoute
   ProductsRoute: typeof ProductsRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products': {
       id: '/products'
       path: '/products'
@@ -180,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/master-list'
       fullPath: '/master-list'
       preLoaderRoute: typeof MasterListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-sitemap.xml': {
+      id: '/image-sitemap.xml'
+      path: '/image-sitemap.xml'
+      fullPath: '/image-sitemap.xml'
+      preLoaderRoute: typeof ImageSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -281,19 +321,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
+  ImageSitemapDotxmlRoute: ImageSitemapDotxmlRoute,
   MasterListRoute: MasterListRoute,
   ProductsRoute: ProductsRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -50,6 +50,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+import { ORG_JSONLD, WEBSITE_JSONLD, SITE_NAME } from "@/lib/seo";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -58,15 +60,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "GreenAxis Exports — Premium Bulk Plant Supply & Export from Kadiyam" },
       { name: "description", content: "Bulk plant supplier & exporter from Kadiyam, India. Ornamental plants, palms, avenue trees and landscaping plants for builders, resorts, villas and international projects." },
       { name: "author", content: "GreenAxis Exports" },
+      { name: "robots", content: "index,follow,max-image-preview:large" },
+      { property: "og:site_name", content: SITE_NAME },
       { property: "og:title", content: "GreenAxis Exports — Premium Plant Export" },
       { property: "og:description", content: "Bulk plant supply, export and landscaping from Kadiyam, India." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" },
+    ],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(ORG_JSONLD) },
+      { type: "application/ld+json", children: JSON.stringify(WEBSITE_JSONLD) },
     ],
   }),
   shellComponent: RootShell,

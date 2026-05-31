@@ -16,13 +16,20 @@ import { supabase } from "@/integrations/supabase/client";
 import { ProductQuickView, type QuickViewProduct } from "@/components/site/product-quick-view";
 
 
+import { abs, LOCAL_BUSINESS_JSONLD, SITE_URL } from "@/lib/seo";
+
 export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
       { title: "GreenAxis Exports — Premium Bulk Plant Supply from Kadiyam" },
       { name: "description", content: "Bulk plant exporter from Kadiyam with 2000+ nursery network. Ornamental plants, palms, avenue trees & landscaping for builders, resorts & international projects." },
+      { property: "og:title", content: "GreenAxis Exports — Premium Bulk Plant Supply from Kadiyam" },
+      { property: "og:description", content: "Bulk plant exporter from Kadiyam with 2000+ nursery network. Ornamental plants, palms, avenue trees & landscaping." },
+      { property: "og:url", content: SITE_URL },
     ],
+    links: [{ rel: "canonical", href: SITE_URL }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(LOCAL_BUSINESS_JSONLD) }],
   }),
 });
 

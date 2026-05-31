@@ -14,7 +14,11 @@ export const Route = createFileRoute("/about")({
     meta: [
       { title: "About — GreenAxis Exports | India's Premier Plant Export House" },
       { name: "description", content: "GreenAxis Exports is a premium bulk plant supplier from Kadiyam, India's biggest nursery hub — 2000+ nurseries, 5000+ varieties, global exports." },
+      { property: "og:title", content: "About GreenAxis Exports — India's Premier Plant Export House" },
+      { property: "og:description", content: "Premium bulk plant supplier from Kadiyam — 2000+ nurseries, 5000+ varieties, global exports." },
+      { property: "og:url", content: "https://greenaxis-exports-forge.lovable.app/about" },
     ],
+    links: [{ rel: "canonical", href: "https://greenaxis-exports-forge.lovable.app/about" }],
   }),
 });
 
