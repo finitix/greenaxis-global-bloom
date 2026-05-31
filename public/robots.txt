@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://greenaxis-exports-forge.lovable.app/sitemap.xml
+Sitemap: https://greenaxis-exports-forge.lovable.app/image-sitemap.xml
