@@ -11,10 +11,33 @@ import { toast } from "sonner";
 import { ProductQuickView, type QuickViewProduct } from "@/components/site/product-quick-view";
 import { waLink } from "@/lib/site-config";
 
+import { abs } from "@/lib/seo";
+
 export const Route = createFileRoute("/products")({
   component: ProductsPage,
   validateSearch: (s: Record<string, unknown>) => ({ category: (s.category as string) || "" }),
-  head: () => ({ meta: [{ title: "Plants — GreenAxis Exports" }, { name: "description", content: "Browse our premium catalog of ornamental, fruit, palm, indoor and avenue plants." }] }),
+  head: ({ search }: any) => {
+    const cat = search?.category as string | undefined;
+    const titleBase = cat
+      ? `${cat.charAt(0).toUpperCase() + cat.slice(1)} Plants — Wholesale & Bulk Supply`
+      : "Plants Catalog — Wholesale Nursery Plants from Kadiyam";
+    const title = `${titleBase} | GreenAxis Exports`;
+    const desc = cat
+      ? `Buy ${cat} plants in bulk from GreenAxis Exports, Kadiyam. Export-quality nursery plants for builders, landscapers, resorts and international projects.`
+      : "Browse our premium catalog of ornamental, fruit, palm, indoor and avenue plants — bulk supply and export from Kadiyam, India's largest nursery hub.";
+    const url = cat ? abs(`/products?category=${encodeURIComponent(cat)}`) : abs("/products");
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
 });
 
 function ProductsPage() {

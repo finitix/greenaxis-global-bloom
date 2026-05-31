@@ -14,7 +14,16 @@ import aboutKadiyam from "@/assets/about-kadiyam.jpg";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
-  head: () => ({ meta: [{ title: "Contact — GreenAxis Exports" }] }),
+  head: () => ({
+    meta: [
+      { title: "Contact GreenAxis Exports — Wholesale Plant Enquiries Kadiyam" },
+      { name: "description", content: "Get a bulk plant quote from GreenAxis Exports, Kadiyam. WhatsApp, phone & email enquiry for builders, landscapers, resorts and international plant buyers." },
+      { property: "og:title", content: "Contact GreenAxis Exports" },
+      { property: "og:description", content: "Get a bulk plant quote from GreenAxis Exports, Kadiyam." },
+      { property: "og:url", content: "https://greenaxis-exports-forge.lovable.app/contact" },
+    ],
+    links: [{ rel: "canonical", href: "https://greenaxis-exports-forge.lovable.app/contact" }],
+  }),
 });
 
 const schema = z.object({
